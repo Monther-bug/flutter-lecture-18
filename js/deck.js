@@ -95,6 +95,22 @@
       const box = pre.closest('.code');
       if (box) box.classList.add('has-hl');
     }
+    // A "Copy" button in the code bar: copies the plain code, without line numbers.
+    const codeBar = pre.closest('.term')?.querySelector('.term__bar');
+    if (codeBar && navigator.clipboard) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', () => {
+        btn.blur(); // so Space and arrows keep moving the slides
+        navigator.clipboard.writeText(src + '\n').then(() => {
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+        });
+      });
+      codeBar.append(btn);
+    }
   });
 
   /* ---------- Slides ---------- */

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lecture 18 · Google Sign-In</title>
-  <meta name="description" content="Mobile App Development with Flutter, Lecture 18: Add a Continue with Google button to the login page with google_sign_in 7.x and Firebase Authentication, including the Android fingerprints, the iOS URL scheme, cancel handling and signing out of both.">
+  <meta name="description" content="Mobile App Development with Flutter, Lecture 18: a Continue with Google button on the login page, step by step, with google_sign_in 7 and Firebase Authentication.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -88,7 +88,7 @@
     <div class="stagger">
       <p class="kicker">Lecture 18 · Mobile App Development</p>
       <h1 class="hero">Firebase 3:<br><span class="grad-text">Google Sign-In</span></h1>
-      <p class="lead lead--hero">One tap, no new password. Today our Lecture 17 login page gets a “Continue with Google” button.</p>
+      <p class="lead lead--hero">One tap, no new password. Today: <b>one function</b> and <b>one button</b> on our Lecture 17 login page.</p>
       <div class="chips">
         <span class="chip"><span class="avatar">MI</span>Eng. Monther Ibrahim</span>
         <span class="chip"><span class="avatar">M</span>Muhammad, M.Sc.</span>
@@ -137,12 +137,11 @@
         <div class="ph__scr"><div class="ph__island"></div>
           <div class="appbar">Home</div>
           <div class="col" style="gap:.55em; text-align:center; padding-top:1.2em;">
-            <div class="m-avatar m-photo" style="width:4.4em; height:4.4em; justify-self:center; align-self:center;"></div>
-            <div class="m-title" style="font-size:1.2em;">Welcome, Ali Hassan!</div>
-            <div class="m-sub">You are logged in as ali@gmail.com</div>
-            <div class="m-btn m-btn--fill is-wide" style="margin-top:.5em;">Logout</div>
+            <div style="display:grid; place-items:center;"><svg class="ico" style="width:4.2em; height:4.2em; color:#1D1B20; stroke-width:1.5;"><use href="#i-user"/></svg></div>
+            <div class="m-title" style="margin-top:.5em;">Welcome,</div>
+            <div class="m-sub">ali@gmail.com</div>
+            <div class="m-btn m-btn--fill is-wide" style="margin-top:1.2em;">Logout</div>
           </div>
-          <div class="snack">Signed in with Google. Welcome!</div>
         </div>
       </div>
     </div>
@@ -156,34 +155,19 @@
     <header class="head">
       <p class="kicker">Today</p>
       <h2 class="title">Learning objectives</h2>
+      <p class="lead">Lecture 17 did the hard part. Today we add <b>one function</b> and <b>one button</b>.</p>
     </header>
-    <div class="body wrap" style="align-items:start;">
-      <article class="card card--hl">
-        <h3>By the end of today you can</h3>
-        <ul class="checklist stagger">
-          <li><span>Explain the path <b>account picker → ID token → Firebase user</b></span></li>
-          <li><span>Set up the console, Android (<b>SHA-1</b>) and iOS (<b>URL scheme</b>)</span></li>
-          <li><span>Use the new <code>google_sign_in</code> 7.x API</span></li>
-          <li><span>Handle success, cancel and failure</span></li>
-          <li><span>Sign out of Google <b>and</b> Firebase</span></li>
-        </ul>
-      </article>
-      <div class="side">
-        <article class="card">
-          <h3>New words today</h3>
-          <div class="defs stagger" style="margin-top:1.2cqw;">
-            <div class="def"><code>ID token</code><span>Google's signed proof of who the user is</span></div>
-            <div class="def"><code>credential</code><span>the ID token, packed for Firebase</span></div>
-            <div class="def"><code>SHA-1</code><span>a fingerprint of the key that signs your Android app</span></div>
-            <div class="def"><code>URL scheme</code><span>the address Google uses to come back to our iOS app</span></div>
-          </div>
-        </article>
-        <div class="callout callout--ok goal"><svg class="ico"><use href="#i-target"/></svg><div><b>Goal:</b> a working <span class="gmark">G</span> “Continue with Google” button on our Lecture 17 login page.</div></div>
+    <div class="body" style="grid-template-rows: 1fr auto;">
+      <div class="journey journey--3 stagger">
+        <div class="stop" style="align-content:start;"><div class="stop__dot"><svg class="ico"><use href="#i-gear"/></svg><span class="stop__n">1</span></div><h3>Set up Google</h3><p>console, Android, iOS: no code</p></div>
+        <div class="stop" style="align-content:start;"><div class="stop__dot"><svg class="ico"><use href="#i-code"/></svg><span class="stop__n">2</span></div><h3>One function</h3><p><code>signInWithGoogle()</code> in <code>AuthService</code></p></div>
+        <div class="stop" style="align-content:start;"><div class="stop__dot"><svg class="ico"><use href="#i-mouse"/></svg><span class="stop__n">3</span></div><h3>One button</h3><p>“Continue with Google” on the login page</p></div>
       </div>
+      <div class="callout callout--ok goal"><svg class="ico"><use href="#i-target"/></svg><div><b>Goal:</b> a working <span class="gmark">G</span> “Continue with Google” button. Logout and the AuthGate from Lecture 17 stay the same.</div></div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Most bugs today are setup bugs, not code bugs. Promise students the code part is short because <code>AuthService</code> and the <code>AuthGate</code> from Lecture 17 already do most of the work.</p></aside>
+  <aside class="notes"><p>Most problems today are setup problems, not code problems. The code is short because <code>AuthService</code> and the <code>AuthGate</code> from Lecture 17 already do most of the work.</p></aside>
 </section>
 
 <!-- 03 · How Google Sign-In works -->
@@ -201,7 +185,7 @@
           <h3>Our app</h3>
           <div class="gnode__vis"><span class="gbtn"><span class="gmark">G</span>Continue with Google</span></div>
           <span class="gnode__cap">tap the button</span>
-          <code class="api">_googleLogin()</code>
+          <code class="api">googleLogin()</code>
         </article>
         <div class="arrow-mid"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
         <article class="card gnode">
@@ -240,8 +224,6 @@
       </div>
       <div class="stagger" style="display:grid; grid-template-columns: 1fr 1fr; gap:1.1cqw 1.4cqw;">
         <div class="callout callout--ok"><svg class="ico"><use href="#i-check-circle"/></svg><div>The user signs in with the Google account already on the phone: <b>no new password</b></div></div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-badge-check"/></svg><div><b>ID token</b>: a signed message from Google that says who the user is. Firebase can check that Google really signed it</div></div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-key"/></svg><div><b>Credential</b>: the ID token packed for Firebase (<code>GoogleAuthProvider.credential</code>)</div></div>
         <div class="callout callout--info"><svg class="ico"><use href="#i-user-plus"/></svg><div>The first time, Firebase <b>creates</b> the user; after that it signs the same user in</div></div>
       </div>
     </div>
@@ -254,7 +236,7 @@
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">Setup · Firebase console</p>
+      <p class="kicker">Step 1 · Firebase console</p>
       <h2 class="title">Enable the Google provider</h2>
     </header>
     <div class="body" style="grid-template-columns: 1fr 1fr; gap:2.4cqw; align-items:start;">
@@ -296,7 +278,7 @@
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">Setup · Android</p>
+      <p class="kicker">Step 2 · Android</p>
       <h2 class="title">Android · get the SHA-1 and SHA-256</h2>
     </header>
     <div class="body" style="grid-template-rows: auto auto; align-content:start; gap:1.4cqw;">
@@ -307,10 +289,7 @@
 
 <span class="t-c"># Windows, in the project folder (PowerShell; in Command Prompt drop the .\)</span>
 <span class="t-p">&gt;</span> cd android
-<span class="t-p">&gt;</span> .\gradlew signingReport
-
-<span class="t-c"># Or, on macOS, with keytool</span>
-<span class="t-p">$</span> keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android</pre>
+<span class="t-p">&gt;</span> .\gradlew signingReport</pre>
       </div>
       <div style="display:grid; grid-template-columns: auto 1fr; gap:1.6cqw; align-items:start;">
         <div class="term">
@@ -334,14 +313,14 @@ Alias: AndroidDebugKey
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Run the app on Android once before this step, so the Gradle files and the debug key exist. <code>signingReport</code> prints a report for every plugin too; scroll to the <code>:app</code> part.</p><p>Windows keytool line: <code>keytool -list -v -keystore "%USERPROFILE%\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android</code>. If <code>keytool</code> is not found, use the one inside Android Studio (<code>…\Android Studio\jbr\bin\keytool.exe</code>, or on macOS <code>/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/keytool</code>).</p></aside>
+  <aside class="notes"><p>Run the app on Android once before this step, so the Gradle files and the debug key exist. <code>signingReport</code> prints a report for every plugin too; scroll to the <code>:app</code> part.</p><p>Another way, with keytool. macOS: <code>keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android</code>. Windows: <code>keytool -list -v -keystore "%USERPROFILE%\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android</code>. If <code>keytool</code> is not found, use the one inside Android Studio (<code>…\Android Studio\jbr\bin\keytool.exe</code>, or on macOS <code>/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/keytool</code>).</p></aside>
 </section>
 
 <!-- 06 · Android · add the fingerprints -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">Setup · Android</p>
+      <p class="kicker">Step 3 · Android</p>
       <h2 class="title">Android · add the fingerprints, download the settings again</h2>
     </header>
     <div class="body" style="grid-template-columns: 1fr 1fr; gap:2.4cqw; align-items:start;">
@@ -398,7 +377,7 @@ Alias: AndroidDebugKey
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">Setup · iOS</p>
+      <p class="kicker">Step 4 · iOS</p>
       <h2 class="title">iOS · <code>Info.plist</code></h2>
     </header>
     <div class="body walk" style="grid-template-columns: auto 1fr;">
@@ -432,396 +411,250 @@ Alias: AndroidDebugKey
   <aside class="notes"><p>These are the steps from the <code>google_sign_in_ios</code> README. If <code>CLIENT_ID</code> is missing from <code>GoogleService-Info.plist</code>, the Google provider was enabled after the file was downloaded: run <code>flutterfire configure</code> again. Without the URL scheme, the app crashes on the first tap (see Common mistakes in the lecture plan).</p></aside>
 </section>
 
-<!-- 08 · Install google_sign_in, initialize once -->
+<!-- 08 · Step 5 · Install google_sign_in, initialize once -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">The package</p>
-      <h2 class="title">Install <code>google_sign_in</code> and initialize it once</h2>
+      <p class="kicker">Step 5 · The package</p>
+      <h2 class="title">Install <code>google_sign_in</code> and start it once</h2>
     </header>
     <div class="body walk" style="grid-template-columns: auto 1fr;">
       <div class="side">
         <div class="term">
           <div class="term__bar"><i></i><i></i><i></i><span>Terminal</span></div>
-<pre style="font-size:1cqw;"><span class="t-p">$</span> flutter pub add google_sign_in          <span class="t-c"># pubspec: google_sign_in: ^7.2.0</span></pre>
+<pre style="font-size:1.05cqw;"><span class="t-p">$</span> flutter pub add google_sign_in     <span class="t-c"># google_sign_in: ^7.2.0</span></pre>
         </div>
-        <div class="term code">
+        <div class="term code code--sm">
           <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>main()</span></div>
-<pre class="hl" data-hl="5-9">Future&lt;void&gt; main() async {
+<pre class="hl" data-groups="1:g2;6:g2">import 'package:google_sign_in/google_sign_in.dart'; // new
+
+Future&lt;void&gt; main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  // google_sign_in 7.x: call initialize() exactly ONCE, before anything else.
-  // (On the web we use Firebase's signInWithPopup instead, so we skip it.)
-  if (!kIsWeb) {
-    await GoogleSignIn.instance.initialize();
-  }
-
+  await GoogleSignIn.instance.initialize(); // new
   runApp(const MyApp());
 }</pre>
         </div>
       </div>
       <div class="explain">
-        <article class="card" style="padding:1.3cqw 1.4cqw;">
-          <h3 style="font-size:1.3cqw;"><span class="badge" style="margin-right:.6cqw;">7.x is new</span></h3>
-          <div class="defs stagger" style="margin-top:1cqw; gap:.7cqw;">
-            <div class="def"><code>GoogleSignIn.instance</code><span>one shared object</span></div>
-            <div class="def"><code>initialize()</code><span>exactly once</span></div>
-            <div class="def"><code>authenticate()</code><span>shows the picker</span></div>
-            <div class="def"><code>GoogleSignInException</code><span>the errors</span></div>
-          </div>
-        </article>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-globe"/></svg><div><code>kIsWeb</code> (from <code>package:flutter/foundation.dart</code>) is <code>true</code> when the app runs in a browser</div></div>
-        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>Tutorials with <code>GoogleSignIn().signIn()</code> are for 6.x and do <b>not</b> compile with 7.x</div></div>
+        <p class="mini-h">Line by line</p>
+        <div class="lines stagger">
+          <div class="line" style="--c:#FFC857;"><b>1</b><span><b>New:</b> the import. Put it at the top, with the other imports.</span></div>
+          <div class="line" style="--c:#13B9FD;"><b>5</b><span>Start Firebase, like in Lecture 16.</span></div>
+          <div class="line" style="--c:#FFC857;"><b>6</b><span><b>New:</b> get Google sign-in ready. Do it <b>once</b>, here in <code>main()</code>.</span></div>
+        </div>
+        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>Old tutorials use <code>GoogleSignIn().signIn()</code>. That is version 6, and it does <b>not</b> work with version 7.</div></div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>New imports in <code>main.dart</code>: <code>package:flutter/foundation.dart</code> and <code>package:google_sign_in/google_sign_in.dart</code>. The package README says that calling other methods before <code>initialize()</code> finishes, or calling it twice, gives undefined behavior: that is why it lives in <code>main()</code>.</p></aside>
+  <aside class="notes"><p><code>GoogleSignIn.instance</code> is one shared object for the whole app. The package README says: call <code>initialize()</code> exactly once, before any other Google sign-in call. That is why it lives in <code>main()</code>.</p></aside>
 </section>
 
-<!-- 09 · AuthService · signInWithGoogle() -->
+<!-- 09 · Step 6 · AuthService · signInWithGoogle() -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">AuthService · sign in</p>
+      <p class="kicker">Step 6 · The one function</p>
       <h2 class="title"><code>AuthService</code> · <code>signInWithGoogle()</code></h2>
+      <p class="lead">Add it inside <code>class AuthService</code> from Lecture 17, under <code>signOut()</code>.</p>
     </header>
-    <div class="body walk" style="grid-template-columns: auto 1fr;">
-      <div class="side">
-        <div class="term code code--nonum">
-          <div class="term__bar"><i></i><i></i><i></i><span>lib/services/auth_service.dart</span><span class="grow"></span><span>new field</span></div>
-<pre class="hl">final GoogleSignIn _googleSignIn = GoogleSignIn.instance;</pre>
-        </div>
-        <div class="term code">
-          <div class="term__bar"><i></i><i></i><i></i><span>inside Future&lt;String?&gt; signInWithGoogle() · try { }</span></div>
-<pre class="hl" data-groups="1-2:g1;4-8:g2;10-13:g3">      // 1. Show Google's account picker.
-      final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
-
-      // 2. Take the ID token: Google's proof of who the user is.
-      final String? idToken = googleUser.authentication.idToken;
-      if (idToken == null) {
-        return 'Google did not send an ID token. Check the setup.';
-      }
-
-      // 3. Turn it into a Firebase credential and sign in to Firebase.
-      final credential = GoogleAuthProvider.credential(idToken: idToken);
-      await _auth.signInWithCredential(credential);
-      return null;</pre>
-        </div>
+    <div class="body walk" style="grid-template-columns: 1.15fr .85fr;">
+      <div class="term code">
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/services/auth_service.dart</span><span class="grow"></span><span>signInWithGoogle</span></div>
+<pre class="hl" data-groups="3:g1;4:g2;5:g3;6:g4">// Log in with Google
+Future&lt;void&gt; signInWithGoogle() async {
+  final googleUser = await GoogleSignIn.instance.authenticate();
+  final idToken = googleUser.authentication.idToken;
+  final credential = GoogleAuthProvider.credential(idToken: idToken);
+  await auth.signInWithCredential(credential);
+}</pre>
       </div>
       <div class="explain">
-        <div class="legend-groups stagger">
-          <div class="lg" style="--c:#13B9FD;"><span class="n">1</span><b><code>authenticate()</code></b><span>Returns the chosen account, or <b>throws</b> if anything goes wrong (even cancel)</span></div>
-          <div class="lg" style="--c:#FFC857;"><span class="n">2</span><b><code>authentication.idToken</code></b><span>In 7.x, <code>authentication</code> is a normal getter: <b>no <code>await</code></b>. It only has an <code>idToken</code></span></div>
-          <div class="lg" style="--c:#4ADE80;"><span class="n">3</span><b><code>signInWithCredential</code></b><span>Creates the Firebase user the first time, then <code>authStateChanges()</code> tells the AuthGate</span></div>
+        <p class="mini-h">Line by line</p>
+        <div class="lines stagger">
+          <div class="line" style="--c:#13B9FD;"><b>3</b><span>Show Google's <b>account picker</b>. We wait until the user picks an account.</span></div>
+          <div class="line" style="--c:#FFC857;"><b>4</b><span>Take the <b>ID token</b>: Google's proof of who the user is.</span></div>
+          <div class="line" style="--c:#4ADE80;"><b>5</b><span>Pack the token for Firebase. This is called a <b>credential</b>.</span></div>
+          <div class="line" style="--c:#C792EA;"><b>6</b><span>Log in to Firebase with it. The first time, Firebase <b>creates</b> the user.</span></div>
         </div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-bulb"/></svg><div>Same idea as Lecture 17: <code>null</code> = success, a text = the message to show</div></div>
+        <div class="callout callout--info"><svg class="ico"><use href="#i-bulb"/></svg><div>Lines 3 to 6 are the 4 arrows of the big picture (slide 3).</div></div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p><code>GoogleAuthProvider</code> comes from <code>firebase_auth</code>; <code>GoogleSignInAccount</code> comes from <code>google_sign_in</code>. Point at the numbers 1–2–3: they are the arrows of Slide 3.</p></aside>
+  <aside class="notes"><p><code>GoogleAuthProvider</code> comes from <code>firebase_auth</code>; <code>GoogleSignIn</code> comes from <code>google_sign_in</code>. In version 7, <code>authentication</code> is a normal getter: no <code>await</code>.</p><p>When the user closes the picker, <code>authenticate()</code> throws an error. We catch it on the login page (step 8).</p><p>The next slide shows the whole file with this function in it.</p></aside>
 </section>
 
-<!-- 10 · Cancel and failure -->
+<!-- 10 · Step 7 · The whole AuthService file -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">AuthService · errors</p>
-      <h2 class="title">Cancel and failure</h2>
+      <p class="kicker">Step 7 · The whole file</p>
+      <h2 class="title"><code>auth_service.dart</code>: ready to copy</h2>
     </header>
-    <div class="body" style="grid-template-rows: auto auto; align-content:start; gap:1.4cqw;">
-      <div style="display:grid; grid-template-columns: auto 1fr; gap:2cqw; align-items:start;">
-        <div class="term code code--sm">
-          <div class="term__bar"><i></i><i></i><i></i><span>signInWithGoogle() · after the try { }</span></div>
-<pre class="hl" data-groups="3-5:g2">    } on GoogleSignInException catch (e) {
-      debugPrint('Google sign-in error: $e'); // full details in the console
-      if (e.code == GoogleSignInExceptionCode.canceled) {
-        return 'Google sign-in was canceled.';
-      }
-      return 'Google sign-in failed (${e.code.name}).';
-    } on FirebaseAuthException catch (e) {
-      return messageFor(e.code);
-    }</pre>
+    <div class="body walk" style="grid-template-columns: auto 1fr;">
+      <div class="term code code--sm">
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/services/auth_service.dart</span><span class="grow"></span><span>the whole file</span></div>
+<pre class="hl" data-groups="2:g2;25-30:g2" style="font-size:.86cqw; line-height:1.37;">import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+class AuthService {
+  final auth = FirebaseAuth.instance;
+
+  Future&lt;void&gt; signUp(String email, String password) async {
+    await auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+  }
+
+  Future&lt;void&gt; signIn(String email, String password) async {
+    await auth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+  }
+
+  Future&lt;void&gt; signOut() async {
+    await auth.signOut();
+  }
+
+  Future&lt;void&gt; signInWithGoogle() async {
+    final googleUser = await GoogleSignIn.instance.authenticate();
+    final idToken = googleUser.authentication.idToken;
+    final credential = GoogleAuthProvider.credential(idToken: idToken);
+    await auth.signInWithCredential(credential);
+  }
+}</pre>
+      </div>
+      <div class="explain">
+        <p class="mini-h">Line by line</p>
+        <div class="lines stagger">
+          <div class="line" style="--c:#FFC857;"><b>2</b><span><b>New:</b> the Google sign-in import.</span></div>
+          <div class="line" style="--c:#13B9FD;"><b>7–23</b><span>From Lecture 17: <b>no change</b>.</span></div>
+          <div class="line" style="--c:#FFC857;"><b>25–30</b><span><b>New:</b> <code>signInWithGoogle()</code> from step 6.</span></div>
         </div>
-        <div class="explain stagger">
-          <div class="callout callout--ok"><svg class="ico"><use href="#i-check-circle"/></svg><div>Cancel is not a crash: we just tell the user</div></div>
-          <div class="callout callout--info"><svg class="ico"><use href="#i-terminal"/></svg><div><code>debugPrint</code> writes the full exception to the <b>Debug Console</b>: look there when “canceled” appears although nobody canceled</div></div>
+        <div class="callout callout--ok"><svg class="ico"><use href="#i-copy"/></svg><div>Press <b>Copy</b> on the code bar and replace the whole file.</div></div>
+        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>Did the Lecture 17 bonus (<code>resetPassword</code>)? Then do not replace the file: add only line 2 and lines 25–30.</div></div>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>This is the complete authentication code of the course app: email sign up, email log in, log out, and Google. Everything else (AuthGate, Home, Logout) stays as it was in Lecture 17.</p></aside>
+</section>
+
+<!-- 11 · Step 8 · Login page · googleLogin() -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Step 8 · Login page</p>
+      <h2 class="title">Login page · <code>googleLogin()</code></h2>
+      <p class="lead">Inside <code>_LoginPageState</code>, next to <code>login()</code>. The <b>same shape</b> as <code>login()</code>.</p>
+    </header>
+    <div class="body" style="grid-template-columns: auto 1fr auto; gap:2cqw; align-items:start;">
+      <div class="term code code--sm">
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/login_page.dart</span><span class="grow"></span><span>_LoginPageState</span></div>
+<pre class="hl" data-groups="3:g1;4:g2;5-8:g4">Future&lt;void&gt; googleLogin() async {
+  try {
+    await AuthService().signInWithGoogle();
+  } catch (e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Google sign-in failed: $e')),
+    );
+  }
+}</pre>
+      </div>
+      <div class="explain">
+        <p class="mini-h">Line by line</p>
+        <div class="lines stagger">
+          <div class="line" style="--c:#13B9FD;"><b>3</b><span>Call our one function from step 6.</span></div>
+          <div class="line" style="--c:#FFC857;"><b>4</b><span><code>catch (e)</code>: catch <b>any</b> error, also when the user closes the picker.</span></div>
+          <div class="line" style="--c:#C792EA;"><b>5–8</b><span>Same as Lecture 17: is the page still open? Then show a SnackBar. <code>$e</code> puts the error text in it, so you can see what went wrong.</span></div>
+        </div>
+        <div class="callout callout--ok"><svg class="ico"><use href="#i-home"/></svg><div><b>No Navigator</b>: when it works, the AuthGate opens Home by itself.</div></div>
+      </div>
+      <div class="ph" style="--pw:12cqw;">
+        <div class="ph__scr"><div class="ph__island"></div>
+          <div class="col" style="gap:.6em; padding-top:2.5em;">
+            <div style="display:grid; place-items:center;"><svg class="logo" style="width:2.7em; height:3.4em;"><use href="#flutter-logo"/></svg></div>
+            <div class="m-title" style="text-align:center;">Welcome back</div>
+            <div class="m-sub" style="text-align:center;">Log in to continue</div>
+            <div class="m-field" style="margin-top:.4em;"><svg class="ico"><use href="#i-mail"/></svg>Email</div>
+            <div class="m-field"><svg class="ico"><use href="#i-lock"/></svg>Password</div>
+            <div class="m-btn m-btn--fill is-wide">Login</div>
+            <div class="rowx m-or"><div class="m-divider"></div><span>or</span><div class="m-divider"></div></div>
+            <div class="m-btn m-btn--out m-btn--google is-wide"><span class="gmark">G</span>Continue with Google</div>
+          </div>
+          <div class="snack">Google sign-in failed: …canceled…</div>
         </div>
       </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>Show it live: tap the Google button, then close the picker. The SnackBar shows the error, with the word <code>canceled</code> in it.</p><p>On Android, a missing SHA-1 also shows <code>canceled</code>, although nobody canceled. That is the meme slide, right after the tests.</p></aside>
+</section>
+
+<!-- 12 · Step 9 · The "Continue with Google" button -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Step 9 · The button</p>
+      <h2 class="title">The “Continue with Google” button</h2>
+      <p class="lead">In the login page's <code>Column</code>, under the Login button.</p>
+    </header>
+    <div class="body walk" style="grid-template-columns: auto 1fr;">
+      <div class="term code">
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/login_page.dart</span><span class="grow"></span><span>inside children: [ ]</span></div>
+<pre class="hl" data-groups="1:g1;2:g2;3:g3;4:g4">OutlinedButton.icon(
+  onPressed: googleLogin,
+  icon: Image.asset('assets/images/google_logo.png', height: 24),
+  label: const Text('Continue with Google'),
+),</pre>
+      </div>
+      <div class="explain">
+        <p class="mini-h">Line by line</p>
+        <div class="lines stagger">
+          <div class="line" style="--c:#13B9FD;"><b>1</b><span>A button with an <b>icon</b> and a <b>label</b>.</span></div>
+          <div class="line" style="--c:#FFC857;"><b>2</b><span>Tap it → <code>googleLogin()</code> from step 8.</span></div>
+          <div class="line" style="--c:#4ADE80;"><b>3</b><span>Google's “G” logo from our assets folder.</span></div>
+          <div class="line" style="--c:#C792EA;"><b>4</b><span>The text on the button.</span></div>
+        </div>
+        <div class="callout callout--info"><svg class="ico"><use href="#i-image"/></svg><div>Save <code>developers.google.com/<wbr>identity/<wbr>images/<wbr>g-logo.png</code> as <code>assets/<wbr>images/<wbr>google_logo.png</code>. In <code>pubspec.yaml</code> list <code style="white-space:nowrap;">- assets/images/</code> (Lecture 6), then stop and re-run.</div></div>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>Google's branding rules ask for the official “G” logo on sign-in buttons, so we use their image. The “G” on the phones in these slides is only a drawing.</p><p>If your project already lists <code>assets/images/</code>, only add the file.</p></aside>
+</section>
+
+<!-- 13 · Test it live -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Try it</p>
+      <h2 class="title">Test it live</h2>
+    </header>
+    <div class="body probs" style="gap:1.4cqw;">
       <table class="tbl tbl--probs">
-        <thead><tr><th><svg class="ico"><use href="#i-alert"/></svg>Error</th><th><svg class="ico"><use href="#i-info"/></svg>When</th></tr></thead>
+        <thead><tr><th><svg class="ico"><use href="#i-play"/></svg>Try this</th><th><svg class="ico"><use href="#i-check-circle"/></svg>You should see</th></tr></thead>
         <tbody>
-          <tr><td style="width:47%;"><code>GoogleSignInExceptionCode.canceled</code></td><td>The user closed the picker. On Android, also some setup errors (for example a missing SHA-1)</td></tr>
-          <tr><td><code>GoogleSignInExceptionCode.clientConfigurationError</code></td><td>Setup is wrong (for example “serverClientId must be provided on Android”)</td></tr>
-          <tr><td><code>FirebaseAuthException</code><br><code>account-exists-with-different-credential</code></td><td>The email already belongs to an account with another sign-in method</td></tr>
+          <tr><td>Tap <span class="gmark">G</span> “Continue with Google”, pick an account</td><td>Home: “Welcome, ali@gmail.com”</td></tr>
+          <tr><td>Close the app completely, open it again</td><td>Home directly: <b>still logged in</b></td></tr>
+          <tr><td>Logout</td><td>The Login page (the same Logout as Lecture 17)</td></tr>
+          <tr><td>Tap the Google button, then close the picker</td><td>A SnackBar: “Google sign-in failed: …<b>canceled</b>…”</td></tr>
+          <tr><td>Log in with email and password (Lecture 17)</td><td>Still works: Home opens</td></tr>
+          <tr><td>Console → Authentication → <b>Users</b></td><td>The Google user, with the <span class="gmark">G</span> icon under <b>Providers</b></td></tr>
         </tbody>
       </table>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Cancel is not a crash: we just tell the user. <code>debugPrint</code> writes the full exception to the Debug Console, which is where you look when “canceled” appears although nobody canceled. <code>messageFor</code> gets two new lines: <code>account-exists-with-different-credential</code> and <code>popup-closed-by-user</code> (web).</p></aside>
+  <aside class="notes"><p>Do the whole table live. If the SnackBar says <code>canceled</code> on Android although nobody canceled, the next slide shows the most common reason.</p></aside>
 </section>
 
-<!-- 11 · Sign out of Google and Firebase -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">AuthService · sign out</p>
-      <h2 class="title">Sign out of Google and Firebase</h2>
-    </header>
-    <div class="body" style="grid-template-columns: 1fr auto; gap:2.4cqw; align-items:start;">
-      <div class="side">
-        <div class="term code code--lg">
-          <div class="term__bar"><i></i><i></i><i></i><span>lib/services/auth_service.dart</span><span class="grow"></span><span>signOut()</span></div>
-<pre class="hl" data-groups="2-4:g2;5:g1">  Future&lt;void&gt; signOut() async {
-    if (!kIsWeb) {
-      await _googleSignIn.signOut(); // next time, Google asks which account
-    }
-    await _auth.signOut(); // AuthGate shows the LoginPage again
-  }</pre>
-        </div>
-        <div class="stats stagger">
-          <div class="card stat stat--bad"><small>Only FirebaseAuth.signOut()</small><b>Same account</b><span>It only forgets the <strong>Firebase</strong> user. Google remembers its own sign-in: the next tap may reuse the last account without asking</span></div>
-          <div class="card stat stat--ok"><small>Google + Firebase signOut()</small><b>Choose again</b><span>Signing out of both lets the user choose a <strong>different</strong> account</span></div>
-        </div>
-        <div class="callout callout--ok"><svg class="ico"><use href="#i-log-out"/></svg><div>The Home page's Logout button does not change: it still calls <code>authService.signOut()</code></div></div>
-      </div>
-      <div class="ph" style="--pw:12.5cqw;">
-        <div class="ph__scr"><div class="ph__island"></div>
-          <div class="appbar">Home</div>
-          <div class="col" style="gap:.6em; text-align:center; padding-top:1.4em;">
-            <div class="m-avatar m-photo" style="width:4.6em; height:4.6em; align-self:center;"></div>
-            <div class="m-title" style="font-size:1.25em;">Welcome, Ali Hassan!</div>
-            <div class="m-sub">You are logged in as ali@gmail.com</div>
-            <div class="m-sub" style="font-size:.7em; color:#9E9E9E;">uid: 7Hq2…x9Lm</div>
-            <div class="m-btn m-btn--fill is-wide is-tag" data-tag="authService.signOut()" style="margin-top:1em;">Logout</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>This is the payoff of <code>AuthService</code>: one method changed, and every page that logs out now does the right thing. Calling <code>_googleSignIn.signOut()</code> for an email/password user is harmless.</p></aside>
-</section>
-
-<!-- 12 · The "Continue with Google" button -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Login page · the button</p>
-      <h2 class="title">The “Continue with Google” button</h2>
-      <p class="lead">In <code>lib/login_page.dart</code>, under the Login button (after a <code>Row</code> with two <code>Divider</code>s and the word “or”)</p>
-    </header>
-    <div class="body" style="grid-template-columns: auto 1fr auto; gap:2cqw; align-items:start;">
-      <div class="term code code--sm">
-        <div class="term__bar"><i></i><i></i><i></i><span>lib/login_page.dart</span><span class="grow"></span><span>inside children: [ ]</span></div>
-<pre class="hl" data-groups="3,12:g1;5-10:g2;11:g3">SizedBox(
-  height: 50,
-  child: OutlinedButton.icon(
-    onPressed: busy ? null : _googleLogin,
-    icon: _isGoogleLoading
-        ? const SizedBox(
-            width: 24,
-            height: 24,
-            child: CircularProgressIndicator(strokeWidth: 3),
-          )
-        : Image.asset('assets/images/google_logo.png', height: 24),
-    label: const Text('Continue with Google'),
-  ),
-),</pre>
-      </div>
-      <div class="explain">
-        <div class="legend-groups stagger">
-          <div class="lg" style="--c:#13B9FD;"><span class="n">1</span><b><code>OutlinedButton.icon</code></b><span>A button with an icon and a label</span></div>
-          <div class="lg" style="--c:#FFC857;"><span class="n">2</span><b>While loading</b><span>The icon becomes a spinner</span></div>
-          <div class="lg" style="--c:#4ADE80;"><span class="n">3</span><b>The logo</b><span>Save Google's “G” from <code>developers.google.com/<wbr>identity/<wbr>images/<wbr>g-logo.png</code> as <code>assets/<wbr>images/<wbr>google_logo.png</code></span></div>
-        </div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-image"/></svg><div>In <code>pubspec.yaml</code>, under <code>flutter:</code>, list <code>assets:</code> → <code style="white-space:nowrap;">- assets/images/</code> (Lecture 6), then stop and re-run</div></div>
-      </div>
-      <div class="ph" style="--pw:12.5cqw;">
-        <div class="ph__scr"><div class="ph__island"></div>
-          <div class="col" style="gap:.6em; padding-top:2.5em;">
-            <div style="display:grid; place-items:center;"><svg class="logo" style="width:2.7em; height:3.4em;"><use href="#flutter-logo"/></svg></div>
-            <div class="m-title" style="text-align:center;">Welcome back</div>
-            <div class="m-sub" style="text-align:center;">Log in to continue</div>
-            <div class="m-field" style="margin-top:.4em;"><svg class="ico"><use href="#i-mail"/></svg>Email</div>
-            <div class="m-field"><svg class="ico"><use href="#i-lock"/></svg>Password</div>
-            <div class="m-btn m-btn--text" style="align-self:flex-end; height:1.8em;">Forgot password?</div>
-            <div class="m-btn m-btn--fill is-wide">Login</div>
-            <div class="rowx m-or"><div class="m-divider"></div><span>or</span><div class="m-divider"></div></div>
-            <div class="m-btn m-btn--out m-btn--google is-wide is-tag" data-tag="OutlinedButton.icon"><span class="gmark">G</span>Continue with Google</div>
-            <div class="rowx" style="justify-content:center; font-size:.8em; gap:.25em;"><span>Don't have an account?</span><b style="color:#6750A4;">Sign up</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>Google's branding guidelines ask for the official “G” logo on sign-in buttons, so we do not draw our own. (The “G” on this slide's phone is only a drawing; the app uses the real <code>google_logo.png</code>.) If your project already lists <code>assets/images/</code>, only add the file.</p></aside>
-</section>
-
-<!-- 13 · Login page · _googleLogin() -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Login page · the handler</p>
-      <h2 class="title">Login page · <code>_googleLogin()</code></h2>
-    </header>
-    <div class="body" style="grid-template-columns: auto 1fr auto; gap:2cqw; align-items:start;">
-      <div class="term code code--sm">
-        <div class="term__bar"><i></i><i></i><i></i><span>lib/login_page.dart</span><span class="grow"></span><span>_LoginPageState</span></div>
-<pre class="hl" data-hl="1,4,6-8">  bool _isGoogleLoading = false; // new
-
-  Future&lt;void&gt; _googleLogin() async {
-    final messenger = ScaffoldMessenger.of(context);
-
-    setState(() =&gt; _isGoogleLoading = true);
-    final error = await _authService.signInWithGoogle();
-    if (mounted) setState(() =&gt; _isGoogleLoading = false);
-
-    if (error != null) {
-      showAppSnackBar(messenger, error, isError: true);
-    } else {
-      showAppSnackBar(messenger, 'Signed in with Google. Welcome!');
-    }
-  }</pre>
-      </div>
-      <div class="explain stagger" style="gap:1cqw;">
-        <div class="callout callout--info"><svg class="ico"><use href="#i-copy"/></svg><div>The same pattern as <code>_login()</code> in Lecture 17: <b>messenger</b> before <code>await</code>, <b>mounted</b> after</div></div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-lock"/></svg><div>In <code>build()</code>: <code>final busy = _isLoading || _isGoogleLoading;</code> so only one request runs at a time</div></div>
-        <div class="callout callout--warn"><svg class="ico"><use href="#i-x-circle"/></svg><div><code>busy</code> disables “Forgot password?”, “Sign up” and the Google button; Login uses <code>onPressed: _isGoogleLoading ? null : _login</code></div></div>
-        <div class="callout callout--ok"><svg class="ico"><use href="#i-home"/></svg><div>No navigation code: the AuthGate opens Home by itself</div></div>
-      </div>
-      <div class="ph" style="--pw:12.5cqw;">
-        <div class="ph__scr"><div class="ph__island"></div>
-          <div class="col" style="gap:.6em; padding-top:2.5em;">
-            <div style="display:grid; place-items:center;"><svg class="logo" style="width:2.7em; height:3.4em;"><use href="#flutter-logo"/></svg></div>
-            <div class="m-title" style="text-align:center;">Welcome back</div>
-            <div class="m-sub" style="text-align:center;">Log in to continue</div>
-            <div class="m-field" style="margin-top:.4em;"><svg class="ico"><use href="#i-mail"/></svg>Email</div>
-            <div class="m-field"><svg class="ico"><use href="#i-lock"/></svg>Password</div>
-            <div class="m-btn m-btn--text" style="align-self:flex-end; height:1.8em; color:rgba(29,27,32,.38);">Forgot password?</div>
-            <div class="m-btn m-btn--dis is-wide">Login</div>
-            <div class="rowx m-or"><div class="m-divider"></div><span>or</span><div class="m-divider"></div></div>
-            <div class="m-btn m-btn--out m-btn--google is-wide is-tag" data-tag="_isGoogleLoading" style="border-color:rgba(29,27,32,.12);"><span class="m-spin"></span><span style="color:rgba(29,27,32,.38);">Continue with Google</span></div>
-            <div class="rowx" style="justify-content:center; font-size:.8em; gap:.25em;"><span>Don't have an account?</span><b style="color:rgba(29,27,32,.38);">Sign up</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>Ask why there are two loading flags instead of one. (Each button shows its own spinner, but both are disabled while either one is working.)</p></aside>
-</section>
-
-<!-- 14 · The full flow, end to end -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Try it</p>
-      <h2 class="title">The full flow, end to end</h2>
-    </header>
-    <div class="body" style="grid-template-columns: 1fr auto; gap:2.4cqw; align-items:start;">
-      <div class="side">
-        <ol class="steps bigsteps stagger" style="font-size:1.36cqw; gap:1.15cqw;">
-          <li><span>App starts<svg class="ico fl-arr"><use href="#i-arrow-right"/></svg><b>AuthGate</b>: user? <i>no</i><svg class="ico fl-arr"><use href="#i-arrow-right"/></svg>LoginPage</span></li>
-          <li><span>“Continue with Google”<svg class="ico fl-arr"><use href="#i-arrow-right"/></svg><code>authenticate()</code><svg class="ico fl-arr"><use href="#i-arrow-right"/></svg>account picker (a bottom sheet on Android, a Google page on iOS)</span></li>
-          <li><span>Account chosen<svg class="ico fl-arr"><use href="#i-arrow-right"/></svg><code>idToken</code><svg class="ico fl-arr"><use href="#i-arrow-right"/></svg><code>GoogleAuthProvider.credential</code><svg class="ico fl-arr"><use href="#i-arrow-right"/></svg><code>signInWithCredential</code></span></li>
-          <li><span>Firebase user<svg class="ico fl-arr"><use href="#i-arrow-right"/></svg><code>authStateChanges()</code><svg class="ico fl-arr"><use href="#i-arrow-right"/></svg>AuthGate<svg class="ico fl-arr"><use href="#i-arrow-right"/></svg><b>Home</b> with the Google name and photo</span></li>
-          <li><span>Logout<svg class="ico fl-arr"><use href="#i-arrow-right"/></svg>Google <code>signOut()</code> + Firebase <code>signOut()</code><svg class="ico fl-arr"><use href="#i-arrow-right"/></svg>LoginPage</span></li>
-        </ol>
-        <div class="stagger" style="display:grid; grid-template-columns: 1fr 1fr; gap:1.2cqw;">
-          <div class="callout callout--info"><svg class="ico"><use href="#i-users"/></svg><div>Check in the console: the <b>Users</b> tab shows the Google user with the Google icon <span class="gmark">G</span> under <b>Providers</b></div></div>
-          <div class="callout callout--ok"><svg class="ico"><use href="#i-refresh"/></svg><div>Close and reopen the app: still logged in (same AuthGate as Lecture 17)</div></div>
-        </div>
-      </div>
-      <div class="phones" style="gap:1.4cqw;">
-        <div class="ph-col"><span class="badge">Step 2</span>
-          <div class="ph" style="--pw:12cqw;">
-            <div class="ph__scr"><div class="ph__island"></div>
-              <div class="col" style="gap:.6em; padding-top:2.6em;">
-                <div style="display:grid; place-items:center;"><svg class="logo" style="width:2.7em; height:3.4em;"><use href="#flutter-logo"/></svg></div>
-                <div class="m-title" style="text-align:center;">Welcome back</div>
-                <div class="m-sub" style="text-align:center;">Log in to continue</div>
-                <div class="m-field" style="margin-top:.4em;"><svg class="ico"><use href="#i-mail"/></svg>Email</div>
-              </div>
-              <div class="scrim"></div>
-              <div class="gsheet">
-                <div class="gsheet__grab"></div>
-                <span class="gmark" style="font-size:1.7em;">G</span>
-                <div class="gsheet__h">Choose an account</div>
-                <div class="gsheet__s">to continue to Course App</div>
-                <div class="acct is-sel"><span class="acct__av">A</span><span><b>Ali Hassan</b><small>ali@gmail.com</small></span></div>
-                <div class="acct"><span class="acct__av" style="--av:#8E24AA;">S</span><span><b>Sara Omar</b><small>sara@gmail.com</small></span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="ph-col"><span class="badge badge--ok">Step 4</span>
-          <div class="ph" style="--pw:12cqw;">
-            <div class="ph__scr"><div class="ph__island"></div>
-              <div class="appbar">Home</div>
-              <div class="col" style="gap:.6em; text-align:center; padding-top:1.4em;">
-                <div class="m-avatar m-photo" style="width:4.6em; height:4.6em; align-self:center;"></div>
-                <div class="m-title" style="font-size:1.25em;">Welcome, Ali Hassan!</div>
-                <div class="m-sub">You are logged in as ali@gmail.com</div>
-                <div class="m-sub" style="font-size:.7em; color:#9E9E9E;">uid: 7Hq2…x9Lm</div>
-                <div class="m-btn m-btn--fill is-wide" style="margin-top:.8em;">Logout</div>
-              </div>
-              <div class="snack">Signed in with Google. Welcome!</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>Do it live: Google login, Home shows the photo (the <code>HomePage</code> now has a <code>CircleAvatar</code> with <code>user.photoURL</code>), Logout, then sign in with email/password from Lecture 17 to show both doors lead to the same building. Then tap Google and close the picker: “Google sign-in was canceled.”</p></aside>
-</section>
-
-<!-- 15 · Aside · Google Sign-In on the web -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Bonus</p>
-      <h2 class="title">Aside · Google Sign-In on the web</h2>
-    </header>
-    <div class="body walk">
-      <div class="side">
-        <div class="term code">
-          <div class="term__bar"><i></i><i></i><i></i><span>lib/services/auth_service.dart</span><span class="grow"></span><span>top of signInWithGoogle() · try { }</span></div>
-<pre class="hl" data-hl="2-5">      // On the web, Firebase opens Google's popup for us.
-      if (kIsWeb) {
-        await _auth.signInWithPopup(GoogleAuthProvider());
-        return null;
-      }</pre>
-        </div>
-        <figure class="shot">
-          <div class="shot__bar"><i></i><i></i><i></i><span class="shot__url"><svg class="ico"><use href="#i-lock"/></svg>accounts.google.com</span></div>
-          <div class="gpop">
-            <div class="gpop__brand"><span class="gmark" style="font-size:1.2cqw;">G</span>Sign in with Google</div>
-            <h5>Choose an account</h5>
-            <p>to continue to course-app.firebaseapp.com</p>
-            <div class="acct is-sel"><span class="acct__av">A</span><span><b>Ali Hassan</b><small>ali@gmail.com</small></span></div>
-            <div class="acct"><span class="acct__av" style="--av:#8E24AA;">S</span><span><b>Sara Omar</b><small>sara@gmail.com</small></span></div>
-          </div>
-        </figure>
-      </div>
-      <div class="explain stagger">
-        <div class="say"><p>On the web, <code>google_sign_in</code> 7.x has no <code>authenticate()</code> (it needs Google's own rendered button), so we let <b>Firebase</b> open Google's popup.</p></div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-chrome"/></svg><div>Needs a web app in the project (<code>flutterfire configure</code> with <b>web</b>) and <code>flutter run -d chrome</code></div></div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-shield"/></svg><div><code>localhost</code> is already an authorized domain (Authentication → Settings → Authorized domains)</div></div>
-        <div class="callout callout--warn"><svg class="ico"><use href="#i-x-circle"/></svg><div>Closing the popup gives <code>popup-closed-by-user</code> → “Google sign-in was canceled.”</div></div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>Only an aside: this course targets phones. The branch sits at the top of <code>signInWithGoogle()</code>, which is also why <code>main()</code> skips <code>GoogleSignIn.instance.initialize()</code> on the web.</p></aside>
-</section>
-
-<!-- 16 · Meme break -->
+<!-- 14 · Meme break -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
@@ -843,52 +676,69 @@ Alias: AndroidDebugKey
   <aside class="notes"><p>The number-one Google Sign-In bug: the app's SHA-1 (and SHA-256) fingerprint is missing in the Firebase project settings, or the config wasn't re-downloaded after adding it. Show the <code>signingReport</code> command again.</p></aside>
 </section>
 
-<!-- 17 · Summary and questions -->
+<!-- 15 · Summary and questions -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
       <p class="kicker">Wrap-up</p>
-      <h2 class="title">Summary and questions</h2>
+      <h2 class="title">Summary</h2>
     </header>
-    <div class="body wrap" style="grid-template-columns: 1.35fr .65fr; align-items:start;">
+    <div class="body wrap" style="grid-template-columns: 1.4fr .6fr; align-items:center;">
       <article class="card card--hl">
         <h3>Remember</h3>
-        <ul class="checklist stagger" style="gap:1.15cqw; margin-top:1.3cqw;">
-          <li><span>Google Sign-In: account picker → <b>ID token</b> → <code>GoogleAuthProvider.credential</code> → <code>signInWithCredential</code> → Firebase user</span></li>
-          <li><span>Setup: enable Google · Android SHA-1 + SHA-256, then <code>flutterfire configure</code> again · iOS <code>GIDClientID</code> + URL scheme</span></li>
-          <li><span><code>google_sign_in</code> 7.x: <code>GoogleSignIn.instance</code>, <code>initialize()</code> once, <code>authenticate()</code>, <code>GoogleSignInException</code></span></li>
-          <li><span>Cancel → <code>GoogleSignInExceptionCode.canceled</code>; sign out of <b>both</b> Google and Firebase</span></li>
-          <li><span>The same <code>AuthService</code> and <code>AuthGate</code> serve email and Google users</span></li>
+        <ul class="checklist stagger" style="gap:1.6cqw; margin-top:1.6cqw;">
+          <li><span>Setup: turn on Google · Android fingerprints, then <code>flutterfire configure</code> · iOS <code>Info.plist</code></span></li>
+          <li><span><code>main()</code>: <code>GoogleSignIn.instance.initialize()</code>, once</span></li>
+          <li><span>One function, <code>signInWithGoogle()</code>: picker → ID token → credential → Firebase</span></li>
+          <li><span>One button: it calls <code>googleLogin()</code>, the same shape as <code>login()</code></span></li>
+          <li><span>The AuthGate and Logout from Lecture 17 work with <b>no change</b></span></li>
         </ul>
       </article>
-      <div class="qa" style="align-self:center;">
-        <div class="qa__big grad-text" style="font-size:4.6cqw;">Questions?</div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-check-circle"/></svg><div>Back to the <b>learning objectives</b> on slide 2: which ones can you tick off now?</div></div>
+      <div class="side" style="align-content:center; gap:2.4cqw;">
+        <div class="qa__big grad-text" style="font-size:4.2cqw;">Questions?</div>
+        <div class="card next">
+          <h4>Next lecture</h4>
+          <p>Onboarding &amp; splash screens</p>
+          <p class="small muted" style="font-family:var(--font-body); font-weight:400; margin-top:.5cqw;">what the user sees before the login page</p>
+        </div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Ask the class to draw the flow of Slide 14 from memory. With Lectures 16–18, the course app now has a complete sign-in system.</p></aside>
+  <aside class="notes"><p>With Lectures 16 to 18 the course app has a complete sign-in system: email and password, and Google.</p></aside>
 </section>
 
-<!-- 18 · Homework -->
+<!-- 16 · Homework -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
       <p class="kicker">Practice at home</p>
       <h2 class="title">Homework</h2>
     </header>
-    <div class="body stagger" style="grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; align-content:start; gap:1.4cqw;">
-      <article class="card" style="display:grid; gap:.8cqw; align-content:start;"><div style="display:flex; align-items:center; gap:1cqw;"><span class="itile"><svg class="ico"><use href="#i-user"/></svg></span><h3>1 · Which door?</h3></div><p style="font-size:1.3cqw;">Show “Signed in with: Google” or “Email” on the Home page.</p></article>
-      <article class="card" style="display:grid; gap:.8cqw; align-content:start;"><div style="display:flex; align-items:center; gap:1cqw;"><span class="itile"><svg class="ico"><use href="#i-user-plus"/></svg></span><h3>2 · Google on sign up</h3></div><p style="font-size:1.3cqw;">Add “Continue with Google” to the sign-up page too.</p></article>
-      <article class="card" style="display:grid; gap:.8cqw; align-content:start;"><div style="display:flex; align-items:center; gap:1cqw;"><span class="itile"><svg class="ico"><use href="#i-languages"/></svg></span><h3>3 · Arabic messages</h3></div><p style="font-size:1.3cqw;">Arabic messages for the Google errors (Lecture 11).</p></article>
-      <article class="card" style="display:grid; gap:.8cqw; align-content:start;"><div style="display:flex; align-items:center; gap:1cqw;"><span class="itile"><svg class="ico"><use href="#i-switch"/></svg></span><h3>4 · Switch accounts</h3></div><p style="font-size:1.3cqw;">Two Google accounts on the emulator: log out and switch accounts.</p></article>
-      <article class="card card--hl" style="display:grid; gap:.8cqw; align-content:start;"><div style="display:flex; align-items:center; gap:1cqw;"><span class="itile"><svg class="ico"><use href="#i-globe"/></svg></span><h3>5 · The web</h3><span class="badge badge--warm">Bonus</span></div><p style="font-size:1.3cqw;">Run the app in Chrome with <code>signInWithPopup</code>.</p></article>
-      <div class="callout callout--info" style="align-self:start;"><svg class="ico"><use href="#i-bulb"/></svg><div>Exercise 1: <code>user.providerData</code> is a list of <code>UserInfo</code>. A <code>providerId</code> of <code>'google.com'</code> means Google, <code>'password'</code> means email and password.</div></div>
+    <div class="body" style="grid-template-columns: 1fr auto; gap: 2cqw; align-items:start;">
+      <ol class="steps bigsteps bigsteps--pins stagger" style="align-self:center;">
+        <li><span>Show the Google <b>name</b> and <b>photo</b> on Home: <code>user?.displayName</code> and <code>user?.photoURL</code></span></li>
+        <li><span>Add “Continue with Google” to the sign-up page too</span></li>
+        <li><span>Switch accounts: in <code>signOut()</code> add <code>await GoogleSignIn.instance.signOut();</code> so Google asks which account again</span></li>
+        <li><span>A nicer message when the user closes the picker. Hint: <code>GoogleSignInExceptionCode.canceled</code></span></li>
+        <li><span><b>Bonus:</b> show “Signed in with: Google” or “Email”. Hint: <code>user.providerData</code>, <code>'google.com'</code> or <code>'password'</code></span></li>
+      </ol>
+      <div class="ph" style="--pw:12cqw;">
+        <div class="ph__scr"><div class="ph__island"></div>
+          <div class="appbar">Home</div>
+          <div class="col" style="gap:.6em; text-align:center; padding-top:1.4em;">
+            <div class="m-avatar m-photo is-tag" data-tag="1" style="width:4.6em; height:4.6em; align-self:center;"></div>
+            <div class="m-title" style="font-size:1.2em;">Welcome, Ali Hassan!</div>
+            <div class="m-sub">ali@gmail.com</div>
+            <div class="m-sub is-tag" data-tag="5" style="font-size:.8em;">Signed in with: Google</div>
+            <div class="m-btn m-btn--fill is-wide" style="margin-top:.8em;">Logout</div>
+          </div>
+        </div>
+      </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 18</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Details and “done looks like” for each exercise are in the Homework section of the lecture plan.</p></aside>
+  <aside class="notes"><p>1: a <code>CircleAvatar</code> with <code>NetworkImage(user!.photoURL!)</code> when the photo is not null. 3: without it, Google may reuse the last account. 4: <code>on GoogleSignInException catch (e)</code>, then <code>if (e.code == GoogleSignInExceptionCode.canceled)</code>. 5: <code>user.providerData</code> is a list; each item has a <code>providerId</code>.</p></aside>
 </section>
 
 </main>

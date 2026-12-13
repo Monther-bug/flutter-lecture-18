@@ -2364,3 +2364,19 @@ html[data-theme="light"] .card {
 .canvas pre, .canvas code, .canvas kbd, .notes-panel code { font-variant-ligatures: none !important; }
 /* Code inside meme captions stays readable on the light boards in dark mode */
 .meme .cap--ink code { color: #0B57A0; }
+
+/* Line-by-line explanations (same as Lectures 15 and 17) */
+.mini-h { font: 600 .9cqw/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+code, kbd, .term pre, .def > code { font-variant-ligatures: none; }
+.ln.g5 { background: rgba(248, 113, 113, .13); box-shadow: inset .25cqw 0 0 #F87171; }
+.lines { display: grid; gap: .7cqw; align-content: start; }
+.line { display: grid; grid-template-columns: 4.6cqw 1fr; gap: 1cqw; align-items: start; font-size: 1.2cqw; line-height: 1.42; }
+.line > b { display: grid; place-items: center; min-height: 2.2cqw; padding: 0 .3cqw; border-radius: .5cqw; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--text); font: 700 .95cqw/1 var(--font-mono); white-space: nowrap; }
+.line > span { padding-top: .2cqw; }
+
+/* Copy button in the code bar */
+.term__bar .copy { margin-left: .8cqw; padding: .1cqw .7cqw; border: 1px solid rgba(255, 255, 255, .2); border-radius: .4cqw; background: transparent; color: #C9D4E5; font: 600 .8cqw/1.5 var(--font-body); cursor: pointer; }
+.term__bar .copy:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+@media print { .term__bar .copy { display: none; } }
+.journey--3 { grid-template-columns: repeat(3, 1fr); }
+.journey--3::before { left: 16.7%; right: 16.7%; }
